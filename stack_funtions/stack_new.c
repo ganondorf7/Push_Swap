@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:13:13 by achen             #+#    #+#             */
-/*   Updated: 2026/12/24 14:57:12 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/24 15:51:45 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,10 @@ t_stack	*stack_new(t_stack *stack, int nbr)
 	}
 	new->nbr = nbr;
 	new->next = stack;
-	new->previous = stack->previous;
+	if (stack->next == NULL)
+		new->previous = stack;
+	else
+		new->previous = stack->previous;
 	stack->previous = new;
 	return (new);
 }
@@ -46,17 +49,19 @@ int	main()
 {
 	t_stack	*stack_a;
 	t_stack	*temp;
+	int		nbr = 0;
 
 	stack_a = NULL;
-	stack_a = stack_new(stack_a, 111);
-	stack_a = stack_new(stack_a, 222);
-	temp = stack_a;
-	while (stack_a != NULL)
+	while (nbr <= 99)
+	{
+		stack_a = stack_new(stack_a, nbr);
+		nbr += 1;
+	}
+	while (stack_a->next != NULL)
 	{
 		printf("%d\n", stack_a->nbr);
 		stack_a = stack_a->next;
 	}
-	stack_a = temp;
 	while (stack_a != NULL)
 	{
 		temp = stack_a->next;
