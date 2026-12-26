@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:19:41 by achen             #+#    #+#             */
-/*   Updated: 2026/12/24 14:37:51 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/26 14:51:51 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,13 +35,27 @@ static unsigned int	check_digits(t_stack *stack_a)
 	return (max_digits);
 }
 
-void	complex(t_stack *stack_a)
+static t_stack	*start_sort(t_stack *stack_a, unsigned int max_digits)
 {
 	t_stack			*stack_b;
-	unsigned int	max_digits;
-	int				temp;
+	unsigned int	digts;
 
-	stack_b = NULL;
+	digts = 1;
+	while (digts <= max_digits)
+	{
+		while (stack_a != NULL)
+		{
+			
+		}
+		digts += 1;
+	}
+	return (stack_a);
+}
+
+void	complex(t_stack *stack_a)
+{
+	unsigned int	max_digits;
+
 	max_digits = check_digits(stack_a);
-	
+	stack_a = start_sort(stack_a, max_digits);
 }
