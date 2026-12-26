@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:37:44 by achen             #+#    #+#             */
-/*   Updated: 2026/12/24 14:34:27 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/26 15:08:48 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ void	push(t_stack **give, t_stack **dst)
 	t_stack	*previous;
 	t_stack	*next;
 
+	if (*give == NULL)
+		return ;
 	*dst = stack_new(*dst, (*give)->nbr);
-	if (!*dst)
-		return (NULL);
 	previous = (*give)->previous;
 	next = (*give)->next;
 	free(*give);
