@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:16:28 by achen             #+#    #+#             */
-/*   Updated: 2026/12/28 15:02:27 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/28 17:11:15 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,8 @@ typedef struct s_stack
 	struct s_stack	*previous;
 }					t_stack;
 
-t_stack	*stack_new(int nbr, t_stack *stack);
+t_stack	*stack_new(int nbr);
+void	stack_add_front(t_stack **stack, t_stack *new);
 
 void	push(t_stack **give, t_stack **dst);
 
