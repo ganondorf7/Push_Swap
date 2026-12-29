@@ -6,18 +6,20 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 16:15:03 by achen             #+#    #+#             */
-/*   Updated: 2026/12/28 17:05:50 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/29 15:13:00 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-/*Not Test*/
+/*Complete Test*/
 void	stack_add_front(t_stack **stack, t_stack *new)
 {
 	if (*stack == NULL)
 	{
 		*stack = new;
+		(*stack)->next = NULL;
+		(*stack)->previous = NULL;
 		return ;
 	}
 	if ((*stack)->next == NULL)
@@ -32,3 +34,30 @@ void	stack_add_front(t_stack **stack, t_stack *new)
 	(*stack)->previous = new;
 	*stack = new;
 }
+
+/*
+#include <stdio.h>
+
+int	main()
+{
+	t_stack	*stack;
+	t_stack	*temp;
+	int		nbr;
+
+	nbr = 0;
+	stack = NULL;
+	while (nbr <= 5)
+	{
+		stack_add_front(&stack, stack_new(nbr));
+		nbr += 1;
+	}
+	while (stack != NULL)
+	{
+		temp = stack->next;
+		printf("%d", stack->nbr);
+		free(stack);
+		stack = temp;
+	}
+	return (0);
+}
+*/
