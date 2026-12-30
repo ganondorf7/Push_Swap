@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:15:59 by achen             #+#    #+#             */
-/*   Updated: 2026/12/24 14:38:22 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/30 14:07:01 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,15 @@ static int	check_flag()
 }
 
 /**/
-int	main(int argv, char **argc)
+int	main(int argc, char **argv)
 {
-	t_list	*stack_a;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 
-
+	stack_a = NULL;
+	stack_b = NULL;
+	convert_stack(stack_a, argv);
+	if (argv[1][0] == '-' && argv[1][1] == '-')
+		
 	return (0);
 }
