@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:19:41 by achen             #+#    #+#             */
-/*   Updated: 2026/12/26 14:51:51 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/30 17:01:38 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,27 +35,32 @@ static unsigned int	check_digits(t_stack *stack_a)
 	return (max_digits);
 }
 
-static t_stack	*start_sort(t_stack *stack_a, unsigned int max_digits)
+static void	sort_a(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack			*stack_b;
+	
+}
+
+static void	start_sort(t_stack **stack_a, t_stack **stack_b,
+	unsigned int max_digits)
+{
 	unsigned int	digts;
 
 	digts = 1;
 	while (digts <= max_digits)
 	{
-		while (stack_a != NULL)
-		{
-			
-		}
+		if (stack_a != NULL)
+			sort_a(&stack_a, &stack_b);
+		if (stack_b != NULL)
+			sort_b(&stack_a, &stack_b);
 		digts += 1;
 	}
-	return (stack_a);
+	if (stack_a == NULL)
 }
 
-void	complex(t_stack *stack_a)
+void	complex(t_stack **stack_a, t_stack **stack_b)
 {
 	unsigned int	max_digits;
 
 	max_digits = check_digits(stack_a);
-	stack_a = start_sort(stack_a, max_digits);
+	start_sort(stack_a, stack_b, max_digits);
 }
