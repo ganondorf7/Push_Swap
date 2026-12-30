@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:37:44 by achen             #+#    #+#             */
-/*   Updated: 2026/12/29 16:03:40 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/30 15:47:18 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 /*complete test
 receive stack "give",
 take the first node of give to stack "dst".*/
-void	push(t_stack **dst, t_stack **give)
+static void	push(t_stack **dst, t_stack **give)
 {
 	t_stack	*temp;
 	t_stack	*previous;
@@ -29,6 +29,16 @@ void	push(t_stack **dst, t_stack **give)
 		(*give)->previous = previous;
 	stack_add_front(dst, temp);
 	return ;
+}
+
+void	pa(t_stack **stack_a, t_stack **stack_b)
+{
+	
+}
+
+void	pb(t_stack **stack_a, t_stack **stack_b)
+{
+	
 }
 
 /*
